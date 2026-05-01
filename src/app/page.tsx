@@ -1,65 +1,76 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="relative bg-[#003138] overflow-hidden">
+      {/* Nav */}
+      <nav className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between
+        h-[72px] px-6
+        lg:h-[100px] lg:pl-16 lg:pr-[69px]">
+        <img
+          src="/pureEHS-logo.svg"
+          alt="PureEHS"
+          className="h-9 w-auto lg:h-[46px] lg:w-[248px]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <button
+          className="flex flex-col justify-center gap-[7px] size-8 cursor-pointer"
+          aria-label="Open menu"
+        >
+          <span className="block h-0.5 w-[26px] rounded-full bg-white" />
+          <span className="block h-0.5 w-[26px] rounded-full bg-white" />
+          <span className="block h-0.5 w-[26px] rounded-full bg-white" />
+        </button>
+      </nav>
+
+      {/* Orange quarter-circle + hero photo
+          Mobile: 340px at bottom-right corner
+          Desktop: 708px at top-right (matches Figma) */}
+      <div className="absolute right-0
+        bottom-0 size-[340px]
+        lg:bottom-auto lg:top-[94px] lg:size-[708px]">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="flex-none rotate-90 size-full">
+            <img
+              src="/orange-circle.svg"
+              alt=""
+              aria-hidden="true"
+              className="size-full"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
-    </div>
+        {/* Photo frame — mobile values are 340/708 ≈ 0.48× desktop */}
+        <div
+          className="absolute overflow-hidden
+            left-[101px] top-[101px] w-[239px] h-[238px]
+            lg:left-[210px] lg:top-[211px] lg:w-[498px] lg:h-[497px]"
+        >
+          <img
+            src="/hero-photo.png"
+            alt="Safety professional wearing hard hat and safety glasses"
+            className="absolute max-w-none"
+            style={{
+              left: "-107.03%",
+              top: "-12.58%",
+              width: "214.06%",
+              height: "143.17%",
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Hero headline
+          Mobile: fills viewport height, text pinned near top below nav
+          Desktop: flex-centered in 802px section */}
+      <div className="relative z-10 flex
+        h-svh items-start pt-[90px] px-6
+        lg:h-auto lg:items-center lg:min-h-[802px] lg:pt-[76px] lg:pb-[198px] lg:px-[72px]">
+        <h1 className="font-sans font-normal text-white
+          text-[32px] leading-[42px]
+          md:text-[44px] md:leading-[54px]
+          lg:text-[68px] lg:leading-[76px] lg:w-[678px]">
+          A new chapter for{" "}
+          <br className="hidden lg:block" />
+          the trusted employee health and safety solutions you rely on.
+        </h1>
+      </div>
+    </main>
   );
 }
